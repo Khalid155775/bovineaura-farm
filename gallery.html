@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Farm & Breed Gallery | 牛 BovineAura Cattle Farm</title>
+    <meta
+      name="description"
+      content="Browse the BovineAura gallery showcasing premium herd breeds, modern farm facilities and certified pasture environments with a full-screen lightbox experience."
+    />
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            boxShadow: {
+              glow: '0 20px 60px rgba(15, 23, 42, 0.16)',
+            },
+          },
+        },
+      };
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+    <div class="min-h-screen flex flex-col">
+      <header class="sticky top-0 z-40 border-b border-slate-200/70 bg-white/90 backdrop-blur-lg dark:border-slate-800/70 dark:bg-slate-950/90">
+        <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+          <a href="index.html" class="flex items-center gap-3 text-base font-semibold tracking-tight text-slate-900 dark:text-white">
+            <span class="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-amber-500 text-slate-950">牛</span>
+            <span>
+              <span class="block text-sm opacity-80">BovineAura</span>
+              <span class="block text-lg font-semibold">Cattle Farm</span>
+            </span>
+          </a>
+          <nav class="hidden items-center gap-8 lg:flex">
+            <a href="index.html" class="transition-all duration-300 hover:text-amber-500">Home</a>
+            <a href="about.html" class="transition-all duration-300 hover:text-amber-500">About</a>
+            <a href="products.html" class="transition-all duration-300 hover:text-amber-500">Products</a>
+            <a href="gallery.html" class="transition-all duration-300 text-amber-500">Gallery</a>
+            <a href="contact.html" class="transition-all duration-300 hover:text-amber-500">Contact</a>
+          </nav>
+          <div class="flex items-center gap-3">
+            <button id="themeToggle" aria-label="Toggle dark mode" class="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-slate-200 bg-white text-slate-900 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-amber-500 hover:text-white dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100">
+              <span class="sr-only">Toggle theme</span>
+              <svg id="themeIconSun" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="5"></circle>
+                <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+              </svg>
+              <svg id="themeIconMoon" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+              </svg>
+            </button>
+            <button id="mobileToggle" class="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-slate-200 bg-white text-slate-900 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-amber-500 hover:text-amber-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 lg:hidden" aria-label="Open mobile menu">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 6h16M4 12h16M4 18h16"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div id="mobileMenu" class="hidden border-t border-slate-200/80 bg-white/95 px-6 py-5 shadow-lg dark:border-slate-800/80 dark:bg-slate-950/95 lg:hidden">
+          <nav class="space-y-3 text-base font-medium text-slate-700 dark:text-slate-200">
+            <a href="index.html" class="block rounded-2xl px-4 py-3 transition-all duration-300 hover:bg-amber-50 hover:text-amber-500 dark:hover:bg-slate-800">Home</a>
+            <a href="about.html" class="block rounded-2xl px-4 py-3 transition-all duration-300 hover:bg-amber-50 hover:text-amber-500 dark:hover:bg-slate-800">About</a>
+            <a href="products.html" class="block rounded-2xl px-4 py-3 transition-all duration-300 hover:bg-amber-50 hover:text-amber-500 dark:hover:bg-slate-800">Products</a>
+            <a href="gallery.html" class="block rounded-2xl bg-slate-100 px-4 py-3 text-amber-500 transition-all duration-300 dark:bg-slate-900">Gallery</a>
+            <a href="contact.html" class="block rounded-2xl px-4 py-3 transition-all duration-300 hover:bg-amber-50 hover:text-amber-500 dark:hover:bg-slate-800">Contact</a>
+          </nav>
+        </div>
+      </header>
+
+      <main class="flex-1">
+        <section class="mx-auto max-w-7xl px-6 py-20 lg:px-8">
+          <div class="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+            <div>
+              <p class="text-sm uppercase tracking-[0.24em] text-amber-500">Farm & breed gallery</p>
+              <h1 class="mt-4 text-4xl font-semibold tracking-tight text-slate-950 dark:text-white sm:text-5xl">See the premium cattle and facilities powering our farm.</h1>
+              <p class="mt-6 text-lg leading-8 text-slate-600 dark:text-slate-300">Smooth lightbox previews let you inspect every animal, pasture, and vet-managed barn with high-resolution detail.</p>
+            </div>
+            <div class="rounded-[2rem] border border-slate-200/80 bg-white/90 p-8 shadow-sm dark:border-slate-800 dark:bg-slate-900/80">
+              <p class="text-sm font-semibold uppercase tracking-[0.24em] text-slate-500">Browse by collection</p>
+              <p class="mt-4 text-sm leading-7 text-slate-600 dark:text-slate-300">High-quality photography selected to show horn structure, pasture condition, and modern livestock management.</p>
+            </div>
+          </div>
+
+          <div class="mt-12 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+            <button class="gallery-trigger gallery-card group rounded-[2rem] overflow-hidden border border-slate-200/80 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900/80">
+              <img data-title="Green Lush Pastures" data-desc="Our cattle graze on 100% natural, chemical-free organic grass, ensuring the highest standards of health and animal welfare." class="w-full h-64 object-cover rounded-lg shadow-md cursor-pointer hover:scale-105 transition duration-300" src="assets/images/pasture.jpg" alt="Green Lush Pastures" />
+              <div class="p-6">
+                <h2 class="text-lg font-semibold text-slate-950 dark:text-white">Green Lush Pastures</h2>
+              </div>
+            </button>
+            <button class="gallery-trigger gallery-card group rounded-[2rem] overflow-hidden border border-slate-200/80 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900/80">
+              <img data-title="Premium Brahman Genetics" data-desc="Showcasing superior muscle growth, high meat yield potential, and exceptional climate resilience for top-tier livestock farming." class="w-full h-64 object-cover rounded-lg shadow-md cursor-pointer hover:scale-105 transition duration-300" src="assets/images/b-breed.jpg" alt="Premium Brahman Genetics" />
+              <div class="p-6">
+                <h2 class="text-lg font-semibold text-slate-950 dark:text-white">Premium Brahman Genetics</h2>
+              </div>
+            </button>
+            <button class="gallery-trigger gallery-card group rounded-[2rem] overflow-hidden border border-slate-200/80 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900/80">
+              <img data-title="Holstein Friesian Dairy" data-desc="World-class dairy cattle recognized for maximum milk production yield and managed with highly scientific breeding practices." class="w-full h-64 object-cover rounded-lg shadow-md cursor-pointer hover:scale-105 transition duration-300" src="assets/images/friesian.jpg" alt="Holstein Friesian Dairy" />
+              <div class="p-6">
+                <h2 class="text-lg font-semibold text-slate-950 dark:text-white">Holstein Friesian Dairy</h2>
+              </div>
+            </button>
+            <button class="gallery-trigger gallery-card group rounded-[2rem] overflow-hidden border border-slate-200/80 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900/80">
+              <img data-title="Organic Grazing Zone" data-desc="A vast, spacious open paddock designed for regular physical exercise, social behavior, and overall stress-free cattle development." class="w-full h-64 object-cover rounded-lg shadow-md cursor-pointer hover:scale-105 transition duration-300" src="assets/images/g-field.jpg" alt="Organic Grazing Zone" />
+              <div class="p-6">
+                <h2 class="text-lg font-semibold text-slate-950 dark:text-white">Organic Grazing Zone</h2>
+              </div>
+            </button>
+            <button class="gallery-trigger gallery-card group rounded-[2rem] overflow-hidden border border-slate-200/80 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900/80">
+              <img data-title="Modern Infrastructure" data-desc="Equipped with a completely automated, fully bio-secure, and hygienic milking parlor and state-of-the-art cattle sheds." class="w-full h-64 object-cover rounded-lg shadow-md cursor-pointer hover:scale-105 transition duration-300" src="assets/images/m-field.jpg" alt="Modern Infrastructure" />
+              <div class="p-6">
+                <h2 class="text-lg font-semibold text-slate-950 dark:text-white">Modern Infrastructure</h2>
+              </div>
+            </button>
+            <button class="gallery-trigger gallery-card group rounded-[2rem] overflow-hidden border border-slate-200/80 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900/80">
+              <img data-title="Routine Veterinary Care" data-desc="Every animal undergoes daily health tracking, expert physical checkups, and timely vaccination protocols by licensed vets." class="w-full h-64 object-cover rounded-lg shadow-md cursor-pointer hover:scale-105 transition duration-300" src="assets/images/b-ins.jpg" alt="Routine Veterinary Care" />
+              <div class="p-6">
+                <h2 class="text-lg font-semibold text-slate-950 dark:text-white">Routine Veterinary Care</h2>
+              </div>
+            </button>
+          </div>
+        </section>
+      </main>
+
+      <footer class="border-t border-slate-200/70 bg-white/90 px-6 py-12 dark:border-slate-800/70 dark:bg-slate-950/95">
+        <div class="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1.4fr_1fr_1fr]">
+          <div class="space-y-4">
+            <a href="index.html" class="inline-flex items-center gap-3 text-lg font-semibold text-slate-950 dark:text-white">
+              <span class="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-amber-500 text-slate-950">牛</span>
+              BovineAura Cattle Farm
+            </a>
+            <p class="max-w-md text-sm leading-7 text-slate-600 dark:text-slate-400">Premium cattle breeding from Sirajganj with certified animal wellness, organic feed, and easy WhatsApp service.</p>
+          </div>
+          <div>
+            <h3 class="text-sm font-semibold uppercase tracking-[0.24em] text-slate-500">Quick links</h3>
+            <ul class="mt-6 space-y-3 text-sm text-slate-600 dark:text-slate-400">
+              <li><a href="about.html" class="transition-all duration-300 hover:text-amber-500">About Us</a></li>
+              <li><a href="products.html" class="transition-all duration-300 hover:text-amber-500">Our Cattle</a></li>
+              <li><a href="gallery.html" class="transition-all duration-300 hover:text-amber-500">Gallery</a></li>
+              <li><a href="contact.html" class="transition-all duration-300 hover:text-amber-500">Contact</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="text-sm font-semibold uppercase tracking-[0.24em] text-slate-500">Contact</h3>
+            <ul class="mt-6 space-y-4 text-sm text-slate-600 dark:text-slate-400">
+              <li>Phone: <a href="tel:+8801717193544" class="hover:text-amber-500">+8801717193544</a></li>
+              <li>Email: <a href="mailto:kh902691@gmail.com" class="hover:text-amber-500">kh902691@gmail.com</a></li>
+              <li>Address: Sirajganj, Rajshahi, Bangladesh</li>
+            </ul>
+          </div>
+        </div>
+      </footer>
+
+      <div id="lightbox" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-slate-950/85 p-6 backdrop-blur-sm">
+        <div class="relative w-full max-w-5xl max-h-[90vh] flex flex-col rounded-[2rem] bg-white dark:bg-slate-900 shadow-2xl overflow-hidden">
+          <button id="lightboxClose" class="absolute right-4 top-4 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-slate-900 text-white transition-all duration-300 hover:bg-amber-500 z-10">
+            <span class="sr-only">Close gallery</span>
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 6 6 18"></path>
+              <path d="M6 6l12 12"></path>
+            </svg>
+          </button>
+          <div class="flex-1 overflow-auto flex items-center justify-center bg-slate-100 dark:bg-slate-800">
+            <img id="lightboxImage" class="max-h-full max-w-full object-contain" src="" alt="Gallery preview" />
+          </div>
+          <div class="p-8 border-t border-slate-200 dark:border-slate-700">
+            <h2 id="lightboxTitle" class="text-2xl font-semibold text-slate-950 dark:text-white mb-3"></h2>
+            <p id="lightboxDesc" class="text-base leading-7 text-slate-600 dark:text-slate-300"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="assets/js/main.js"></script>
+  </body>
+</html>

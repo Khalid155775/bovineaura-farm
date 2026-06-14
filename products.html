@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Our Cattle & Live Stock | 牛 BovineAura Cattle Farm</title>
+    <meta
+      name="description"
+      content="Browse BovineAura's live stock selection with interactive filtering for dairy cows, meat bulls and calves. Every animal is health certified and ready for inquiry."
+    />
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            boxShadow: {
+              glow: '0 20px 60px rgba(15, 23, 42, 0.16)',
+            },
+          },
+        },
+      };
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+    <div class="min-h-screen flex flex-col">
+      <header class="sticky top-0 z-40 border-b border-slate-200/70 bg-white/90 backdrop-blur-lg dark:border-slate-800/70 dark:bg-slate-950/90">
+        <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+          <a href="index.html" class="flex items-center gap-3 text-base font-semibold tracking-tight text-slate-900 dark:text-white">
+            <span class="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-amber-500 text-slate-950">牛</span>
+            <span>
+              <span class="block text-sm opacity-80">BovineAura</span>
+              <span class="block text-lg font-semibold">Cattle Farm</span>
+            </span>
+          </a>
+          <nav class="hidden items-center gap-8 lg:flex">
+            <a href="index.html" class="transition-all duration-300 hover:text-amber-500">Home</a>
+            <a href="about.html" class="transition-all duration-300 hover:text-amber-500">About</a>
+            <a href="products.html" class="transition-all duration-300 text-amber-500">Products</a>
+            <a href="gallery.html" class="transition-all duration-300 hover:text-amber-500">Gallery</a>
+            <a href="contact.html" class="transition-all duration-300 hover:text-amber-500">Contact</a>
+          </nav>
+          <div class="flex items-center gap-3">
+            <button id="themeToggle" aria-label="Toggle dark mode" class="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-slate-200 bg-white text-slate-900 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-amber-500 hover:text-white dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100">
+              <span class="sr-only">Toggle theme</span>
+              <svg id="themeIconSun" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="5"></circle>
+                <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+              </svg>
+              <svg id="themeIconMoon" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+              </svg>
+            </button>
+            <button id="mobileToggle" class="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-slate-200 bg-white text-slate-900 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-amber-500 hover:text-amber-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 lg:hidden" aria-label="Open mobile menu">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 6h16M4 12h16M4 18h16"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div id="mobileMenu" class="hidden border-t border-slate-200/80 bg-white/95 px-6 py-5 shadow-lg dark:border-slate-800/80 dark:bg-slate-950/95 lg:hidden">
+          <nav class="space-y-3 text-base font-medium text-slate-700 dark:text-slate-200">
+            <a href="index.html" class="block rounded-2xl px-4 py-3 transition-all duration-300 hover:bg-amber-50 hover:text-amber-500 dark:hover:bg-slate-800">Home</a>
+            <a href="about.html" class="block rounded-2xl px-4 py-3 transition-all duration-300 hover:bg-amber-50 hover:text-amber-500 dark:hover:bg-slate-800">About</a>
+            <a href="products.html" class="block rounded-2xl bg-slate-100 px-4 py-3 text-amber-500 transition-all duration-300 dark:bg-slate-900">Products</a>
+            <a href="gallery.html" class="block rounded-2xl px-4 py-3 transition-all duration-300 hover:bg-amber-50 hover:text-amber-500 dark:hover:bg-slate-800">Gallery</a>
+            <a href="contact.html" class="block rounded-2xl px-4 py-3 transition-all duration-300 hover:bg-amber-50 hover:text-amber-500 dark:hover:bg-slate-800">Contact</a>
+          </nav>
+        </div>
+      </header>
+
+      <main class="flex-1">
+        <section class="mx-auto max-w-7xl px-6 py-20 lg:px-8">
+          <div class="rounded-[2rem] bg-gradient-to-r from-amber-500 via-orange-400 to-amber-500 px-8 py-16 text-white shadow-2xl shadow-amber-500/20 sm:px-12">
+            <div class="max-w-3xl">
+              <p class="text-sm uppercase tracking-[0.32em]">Our Cattle & Live Stock</p>
+              <h1 class="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">Interactive stock filter with real-time breed selection.</h1>
+              <p class="mt-6 text-lg leading-8 text-amber-100/90">Choose the ideal category and review our certified live animals. Each listing is ready for direct WhatsApp inquiry with breed details and condition summary.</p>
+            </div>
+          </div>
+
+          <div class="mt-10 rounded-[2rem] border border-slate-200/80 bg-white/90 p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900/80">
+            <div class="flex flex-wrap gap-3">
+              <button data-filter="all" class="filter-btn rounded-full border border-slate-300 bg-slate-950 px-5 py-3 text-sm font-semibold text-white transition-all duration-300 hover:bg-amber-500">All</button>
+              <button data-filter="dairy" class="filter-btn rounded-full border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-900 transition-all duration-300 hover:bg-amber-500 hover:text-white dark:bg-slate-950 dark:text-slate-100">Dairy Cows</button>
+              <button data-filter="meat" class="filter-btn rounded-full border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-900 transition-all duration-300 hover:bg-amber-500 hover:text-white dark:bg-slate-950 dark:text-slate-100">Meat Bulls</button>
+              <button data-filter="calves" class="filter-btn rounded-full border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-900 transition-all duration-300 hover:bg-amber-500 hover:text-white dark:bg-slate-950 dark:text-slate-100">Calves</button>
+            </div>
+          </div>
+
+          <section class="mt-10 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+            <article data-category="dairy" class="product-card rounded-[2rem] border border-slate-200/80 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900/80">
+              <img src='assets/images/friesian.jpg' class='w-full h-64 object-cover' alt='Holstein Friesian Dairy Cow' />
+              <div class="mt-6 space-y-4">
+                <div>
+                  <h2 class="text-xl font-semibold text-slate-950 dark:text-white">Holstein Friesian</h2>
+                  <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">Age: 2 years · Weight: 470 kg · Certified milk producer</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 text-sm text-slate-500 dark:text-slate-400">
+                  <span class="rounded-full bg-emerald-100 px-3 py-1 text-emerald-700 dark:bg-emerald-500/10">Health Certified</span>
+                  <span class="rounded-full bg-slate-100 px-3 py-1 dark:bg-slate-800">Dairy Cow</span>
+                </div>
+                <a href="https://api.whatsapp.com/send?phone=+8801717193544&text=Hello%20BovineAura%2C%20I%27m%20interested%20in%20the%20Holstein%20Friesian%20dairy%20cow." class="inline-flex w-full items-center justify-center rounded-2xl bg-slate-950 px-5 py-3 text-sm font-semibold text-white transition-all duration-300 hover:bg-amber-500">Inquire via WhatsApp</a>
+              </div>
+            </article>
+
+            <article data-category="meat" class="product-card rounded-[2rem] border border-slate-200/80 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900/80">
+              <img src="assets/images/braham.jpg" class="w-full h-64 object-cover" alt="Brahman Bull in Field" />
+              <div class="mt-6 space-y-4">
+                <div>
+                  <h2 class="text-xl font-semibold text-slate-950 dark:text-white">Brahman Bull</h2>
+                  <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">Age: 4 years · Weight: 750 kg · Superior muscle conformation</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 text-sm text-slate-500 dark:text-slate-400">
+                  <span class="rounded-full bg-emerald-100 px-3 py-1 text-emerald-700 dark:bg-emerald-500/10">Health Certified</span>
+                  <span class="rounded-full bg-slate-100 px-3 py-1 dark:bg-slate-800">Meat Bull</span>
+                </div>
+                <a href="https://api.whatsapp.com/send?phone=+8801717193544&text=Hello%20BovineAura%2C%20I%27m%20interested%20in%20the%20Brahman%20bull." class="inline-flex w-full items-center justify-center rounded-2xl bg-slate-950 px-5 py-3 text-sm font-semibold text-white transition-all duration-300 hover:bg-amber-500">Inquire via WhatsApp</a>
+              </div>
+            </article>
+
+            <article data-category="dairy" class="product-card rounded-[2rem] border border-slate-200/80 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900/80">
+              <img src='assets/images/jersey.jpg' class='w-full h-64 object-cover' alt='Jersey Cow Grazing' />
+              <div class="mt-6 space-y-4">
+                <div>
+                  <h2 class="text-xl font-semibold text-slate-950 dark:text-white">Jersey Cow</h2>
+                  <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">Age: 3 years · Weight: 530 kg · High butterfat milk quality</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 text-sm text-slate-500 dark:text-slate-400">
+                  <span class="rounded-full bg-emerald-100 px-3 py-1 text-emerald-700 dark:bg-emerald-500/10">Health Certified</span>
+                  <span class="rounded-full bg-slate-100 px-3 py-1 dark:bg-slate-800">Dairy Cow</span>
+                </div>
+                <a href="https://api.whatsapp.com/send?phone=+8801717193544&text=Hello%20BovineAura%2C%20I%27m%20interested%20in%20the%20Jersey%20cow." class="inline-flex w-full items-center justify-center rounded-2xl bg-slate-950 px-5 py-3 text-sm font-semibold text-white transition-all duration-300 hover:bg-amber-500">Inquire via WhatsApp</a>
+              </div>
+            </article>
+
+            <article data-category="meat" class="product-card rounded-[2rem] border border-slate-200/80 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900/80">
+              <img src='assets/images/heifer.jpg' class='w-full h-64 object-cover' alt='Angus Heifer' />
+              <div class="mt-6 space-y-4">
+                <div>
+                  <h2 class="text-xl font-semibold text-slate-950 dark:text-white">Angus Heifer</h2>
+                  <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">Age: 2.5 years · Weight: 610 kg · Excellent carcass traits</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 text-sm text-slate-500 dark:text-slate-400">
+                  <span class="rounded-full bg-emerald-100 px-3 py-1 text-emerald-700 dark:bg-emerald-500/10">Health Certified</span>
+                  <span class="rounded-full bg-slate-100 px-3 py-1 dark:bg-slate-800">Meat Stock</span>
+                </div>
+                <a href="https://api.whatsapp.com/send?phone=+8801717193544&text=Hello%20BovineAura%2C%20I%27m%20interested%20in%20the%20Angus%20heifer." class="inline-flex w-full items-center justify-center rounded-2xl bg-slate-950 px-5 py-3 text-sm font-semibold text-white transition-all duration-300 hover:bg-amber-500">Inquire via WhatsApp</a>
+              </div>
+            </article>
+
+            <article data-category="calves" class="product-card rounded-[2rem] border border-slate-200/80 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900/80">
+              <img src="assets/images/angus.jpg" class="w-full h-64 object-cover" alt="Angus Calf" /> 
+              <div class="mt-6 space-y-4">
+                <div>
+                  <h2 class="text-xl font-semibold text-slate-950 dark:text-white">Angus Calf</h2>
+                  <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">Age: 6 months · Weight: 220 kg · High future growth potential</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 text-sm text-slate-500 dark:text-slate-400">
+                  <span class="rounded-full bg-emerald-100 px-3 py-1 text-emerald-700 dark:bg-emerald-500/10">Health Certified</span>
+                  <span class="rounded-full bg-slate-100 px-3 py-1 dark:bg-slate-800">Calf</span>
+                </div>
+                <a href="https://api.whatsapp.com/send?phone=+8801717193544&text=Hello%20BovineAura%2C%20I%27m%20interested%20in%20the%20Angus%20calf." class="inline-flex w-full items-center justify-center rounded-2xl bg-slate-950 px-5 py-3 text-sm font-semibold text-white transition-all duration-300 hover:bg-amber-500">Inquire via WhatsApp</a>
+              </div>
+            </article>
+
+            <article data-category="calves" class="product-card rounded-[2rem] border border-slate-200/80 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900/80">
+              <img src="assets/images/holstein.jpg" class="w-full h-64 object-cover" alt="Holstein Calf" />
+              <div class="mt-6 space-y-4">
+                <div>
+                  <h2 class="text-xl font-semibold text-slate-950 dark:text-white">Holstein Calf</h2>
+                  <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">Age: 7 months · Weight: 230 kg · Ideal for dairy herd expansion</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 text-sm text-slate-500 dark:text-slate-400">
+                  <span class="rounded-full bg-emerald-100 px-3 py-1 text-emerald-700 dark:bg-emerald-500/10">Health Certified</span>
+                  <span class="rounded-full bg-slate-100 px-3 py-1 dark:bg-slate-800">Calf</span>
+                </div>
+                <a href="https://api.whatsapp.com/send?phone=+8801717193544&text=Hello%20BovineAura%2C%20I%27m%20interested%20in%20the%20Holstein%20calf." class="inline-flex w-full items-center justify-center rounded-2xl bg-slate-950 px-5 py-3 text-sm font-semibold text-white transition-all duration-300 hover:bg-amber-500">Inquire via WhatsApp</a>
+              </div>
+            </article>
+
+            <article data-category="dairy" class="product-card rounded-[2rem] border border-slate-200/80 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900/80">
+              <img src='assets/images/friesian.jpg' class='w-full h-64 object-cover' alt='Friesian Milk Cow' />
+              <div class="mt-6 space-y-4">
+                <div>
+                  <h2 class="text-xl font-semibold text-slate-950 dark:text-white">Friesian Milk Cow</h2>
+                  <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">Age: 2.8 years · Weight: 520 kg · Balanced yield and feed efficiency</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 text-sm text-slate-500 dark:text-slate-400">
+                  <span class="rounded-full bg-emerald-100 px-3 py-1 text-emerald-700 dark:bg-emerald-500/10">Health Certified</span>
+                  <span class="rounded-full bg-slate-100 px-3 py-1 dark:bg-slate-800">Dairy Cow</span>
+                </div>
+                <a href="https://api.whatsapp.com/send?phone=+8801717193544&text=Hello%20BovineAura%2C%20I%27m%20interested%20in%20the%20Friesian%20milk%20cow." class="inline-flex w-full items-center justify-center rounded-2xl bg-slate-950 px-5 py-3 text-sm font-semibold text-white transition-all duration-300 hover:bg-amber-500">Inquire via WhatsApp</a>
+              </div>
+            </article>
+          </section>
+        </section>
+      </main>
+
+      <footer class="border-t border-slate-200/70 bg-white/90 px-6 py-12 dark:border-slate-800/70 dark:bg-slate-950/95">
+        <div class="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1.4fr_1fr_1fr]">
+          <div class="space-y-4">
+            <a href="index.html" class="inline-flex items-center gap-3 text-lg font-semibold text-slate-950 dark:text-white">
+              <span class="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-amber-500 text-slate-950">牛</span>
+              BovineAura Cattle Farm
+            </a>
+            <p class="max-w-md text-sm leading-7 text-slate-600 dark:text-slate-400">Premium cattle breeding from Sirajganj with certified animal wellness, organic feed, and easy WhatsApp service.</p>
+          </div>
+          <div>
+            <h3 class="text-sm font-semibold uppercase tracking-[0.24em] text-slate-500">Quick links</h3>
+            <ul class="mt-6 space-y-3 text-sm text-slate-600 dark:text-slate-400">
+              <li><a href="about.html" class="transition-all duration-300 hover:text-amber-500">About Us</a></li>
+              <li><a href="products.html" class="transition-all duration-300 hover:text-amber-500">Our Cattle</a></li>
+              <li><a href="gallery.html" class="transition-all duration-300 hover:text-amber-500">Gallery</a></li>
+              <li><a href="contact.html" class="transition-all duration-300 hover:text-amber-500">Contact</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="text-sm font-semibold uppercase tracking-[0.24em] text-slate-500">Contact</h3>
+            <ul class="mt-6 space-y-4 text-sm text-slate-600 dark:text-slate-400">
+              <li>Phone: <a href="tel:+8801717193544" class="hover:text-amber-500">+8801717193544</a></li>
+              <li>Email: <a href="mailto:kh902691@gmail.com" class="hover:text-amber-500">kh902691@gmail.com</a></li>
+              <li>Address: Sirajganj, Rajshahi, Bangladesh</li>
+            </ul>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <script src="assets/js/main.js"></script>
+  </body>
+</html>
